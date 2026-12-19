@@ -5758,7 +5758,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 
     [MOVE_MEAN_LOOK] =
     {
-        .name = COMPOUND_STRING("מבט אכזר"),
+        .name = COMPOUND_STRING("מבט מרושע"),
         .description = COMPOUND_STRING(
             "נועץ ביריב מבט מרושע\n"
             "שמונע ממנו לברוח."),
