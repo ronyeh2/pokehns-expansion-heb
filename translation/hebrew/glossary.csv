@@ -2512,7 +2512,7 @@ move,MOVE_MILK_DRINK,MILK DRINK,שתיית חלב,שתיית חלב,inherited,FR
 move,MOVE_SPARK,SPARK,ניצוץ,ניצוץ,inherited,FR match: constant
 move,MOVE_FURY_CUTTER,FURY CUTTER,חותך זעם,חותך זעם,inherited,FR match: constant
 move,MOVE_STEEL_WING,STEEL WING,כנף פלדה,כנף פלדה,inherited,FR match: constant
-move,MOVE_MEAN_LOOK,MEAN LOOK,מבט אכזר,מבט אכזר,inherited,FR match: constant
+move,MOVE_MEAN_LOOK,MEAN LOOK,מבט אכזר,מבט מרושע,decided,"the owner's choice: 'אולי עדיף מבט מרושע', 'לא מפחיד, לא חודר, לא מאיים' (DECISIONS Q193); MEAN = מרושע, the adjective of its description 'נועץ ביריב מבט מרושע', as English repeats 'mean look'; FireRed renamed it the same way (FR commit 54add2098), from מבט אכזר ('cruel'); LEER is מבט חודר; 48 px narrow"
 move,MOVE_ATTRACT,ATTRACT,משיכה,משיכה,inherited,FR match: constant
 move,MOVE_SLEEP_TALK,SLEEP TALK,דיבור שינה,דיבור שינה,inherited,FR match: constant
 move,MOVE_HEAL_BELL,HEAL BELL,פעמוןמרפא,פעמון מרפא,proposed,"spacing restored (FR removed the space for its 64 px cell, FR commit 9908ae109); 52 px narrow; reviewed (the join dates from FR 091d397f4; 9908ae109 kept it)"
