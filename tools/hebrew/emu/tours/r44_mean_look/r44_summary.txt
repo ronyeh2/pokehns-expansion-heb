@@ -1,0 +1,25 @@
+# Round 44 (run with scripts/r10_names/r10names.py tour): MEAN LOOK on the summary's BATTLE MOVES page
+# (the list and each move's detail with its description) of a level-50 UMBREON that knows MEAN LOOK,
+# LEER, GLARE and SCARY FACE.
+start saves/ladder6_postgame.sav
+include ../../scripts/continue.txt
+ev .set ROM_SIZE, 0; callnative ZeroPlayerPartyMons; createmon 0, 0, SPECIES_UMBREON, 50, move1=MOVE_MEAN_LOOK, move2=MOVE_LEER, move3=MOVE_GLARE, move4=MOVE_SCARY_FACE; special CalculatePlayerPartyCount; end
+include ../../scripts/r2_summary_info_page_variants/_sum_open.txt
+snap r44_sum_info
+sumkey RIGHT
+sumkey RIGHT
+snap r44_sum_moves
+tap A 4
+waittaskx Task_HandleInput_MoveSelect 300
+waitnotask Task_SlidePowerAccWindow 120
+waitquiet
+snap r44_sum_bm_1
+tap DOWN 4
+waitquiet
+snap r44_sum_bm_2
+tap DOWN 4
+waitquiet
+snap r44_sum_bm_3
+tap DOWN 4
+waitquiet
+snap r44_sum_bm_4
