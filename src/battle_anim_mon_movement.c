@@ -1018,6 +1018,11 @@ void AnimTask_RotateMonSpriteToSide(u8 taskId)
 {
     enum AnimBattler animBattler = gBattleAnimArgs[2];
     u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    if (spriteId == SPRITE_NONE)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].data[2] = gBattleAnimArgs[0];
@@ -1059,6 +1064,11 @@ void AnimTask_RotateMonToSideAndRestore(u8 taskId)
 {
     enum AnimBattler animBattler = gBattleAnimArgs[2];
     u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    if (spriteId == SPRITE_NONE)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     gTasks[taskId].data[1] = 0;
     gTasks[taskId].data[2] = gBattleAnimArgs[0];
@@ -1223,6 +1233,11 @@ void AnimTask_RotateVertically(u8 taskId)
 {
     enum AnimBattler animBattler = gBattleAnimArgs[0];
     u8 spriteId = GetAnimBattlerSpriteId(animBattler);
+    if (spriteId == SPRITE_NONE)
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
 
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
     gTasks[taskId].tSpriteId = spriteId;
