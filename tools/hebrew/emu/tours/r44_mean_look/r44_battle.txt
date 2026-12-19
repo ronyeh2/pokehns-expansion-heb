@@ -1,0 +1,30 @@
+# Round 44 (run with hns.py tour): MEAN LOOK in a real wild battle, on both sides. The player's
+# level-50 UMBREON knows MEAN LOOK, LEER, GLARE and SCARY FACE; the wild level-20 MURKROW knows only
+# MEAN LOOK (createmon after setwildbattle overwrites gEnemyParty[0], as
+# tours/r3_battle_refusals/bvr_trap_move.txt does). The FIGHT menu with the cursor on MEAN LOOK and
+# on each sibling, MEAN LOOK's START move-info window, then the turn: UMBREON (the faster) uses MEAN
+# LOOK, then MURKROW, each with its trap line.
+start saves/ladder1_newgame.sav
+include ../_battle_base.txt
+ev givemon SPECIES_UMBREON, 50, move1=MOVE_MEAN_LOOK, move2=MOVE_LEER, move3=MOVE_GLARE, move4=MOVE_SCARY_FACE; end
+expect8 @gPlayerPartyCount@ 1
+pinrng
+evstart setwildbattle SPECIES_MURKROW, 20; createmon 1, 0, SPECIES_MURKROW, 20, move1=MOVE_MEAN_LOOK, move2=MOVE_NONE, move3=MOVE_NONE, move4=MOVE_NONE; dowildbattle; end
+waitbattle
+bwalk r44_bt_intro input:HandleInputChooseAction
+baction FIGHT
+waitbinput HandleInputChooseMove
+snap r44_bt_fight_0
+tap START 4
+waitquiet
+snap r44_bt_fight_0_info
+tap START 4
+waitquiet
+bmove 1 nopress
+snap r44_bt_fight_1
+bmove 2 nopress
+snap r44_bt_fight_2
+bmove 3 nopress
+snap r44_bt_fight_3
+bmove 0
+bwalk r44_bt_turn1 input:HandleInputChooseAction
