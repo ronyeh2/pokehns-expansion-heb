@@ -1,0 +1,59 @@
+# Round 44 (run with hns.py tour): MEAN LOOK on the Pokedex STATS page of GASTLY, who learns it at level 8
+# (src/data/pokemon/level_up_learnsets/gen_7.h). The STATS list puts the 13 egg moves first
+# (src/data/pokemon/egg_moves.h, SCARY FACE the 10th; src/pokedex_plus_hgss.c), then the level-up moves:
+# HYPNOSIS 14, LICK 15, SPITE 16, MEAN LOOK 17, CURSE 18. The entry's INFO page, the first move, then the
+# cursor on moves 10 and 13 to 18, each with its description in the box below. Save r2dex_mixed, the list in
+# national mode, numerical order; GASTLY's position in it (0x64).
+start saves/r2dex_mixed.sav
+include ../../scripts/continue.txt
+w8 @SB2+19@ 1                             # pokedex.mode = national
+w8 @SB2+18@ 0                             # pokedex.order = numerical
+press START 2
+waitptr gMenuCallback HandleStartMenuInput
+w16 @sLastSelectedPokemon@ 64
+startmenu POKEDEX
+waitcb2x CB2_Pokedex 600
+waittaskx pokedex_plus_hgss:Task_HandlePokedexInput 600
+30 -
+snap r44_dex_list
+tap A 4
+waittaskx pokedex_plus_hgss:Task_HandleInfoScreenInput 600
+waitquiet
+snap r44_dex_info
+tap RIGHT 4
+waittaskdata Task_HandlePokedexAreaScreenInput 0 1 600
+tap RIGHT 4
+waittaskx pokedex_plus_hgss:Task_HandleStatsScreenInput 600
+waitquiet
+snap r44_dex_mv_01
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_10
+tap DOWN 4
+tap DOWN 4
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_13
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_14
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_15
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_16
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_17
+tap DOWN 4
+waitquiet
+snap r44_dex_mv_18
