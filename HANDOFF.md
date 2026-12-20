@@ -1395,7 +1395,7 @@ Node 24; run 41918360015 has no Node 20 annotation.
 
 | Job | Steps | Time in runs 41918360015 / 41933578987 |
 | --- | --- | --- |
-| `build` | `make hns -j$(nproc) -O`, then the clip ROM | 5m47s / 4m32s |
+| `build` | `make hns -j$(nproc) -O`, `sprite_none_slot.py pokehns.elf` (no variable where `gSprites[SPRITE_NONE]` lands, section 8.1), then the clip ROM | 5m47s / 4m32s |
 | `audit` | the two worktrees, drift (`.inc`, `.s`, `.c`, `.h`, `.party`, `.json`), audit, `namecheck.py --all --warnings`, the `--check` of `gen_dex_alpha.py`, `gen_ec_order.py`, `gen_ec_letters.py` and `flag_gates.py`, tool tests | 49s / 1m3s |
 | `check` | test ELF at `-j2`, with a `[mon]` memory line every minute; `check_chunked.py --skip-crashing --chunk-timeout 900`; `check_tests.py`; artifact `check-log` (14 days) | 13m1s / 20m0s (test ELF 7m56s, chunks 11m38s) |
 
@@ -1481,6 +1481,10 @@ copied `visual_findings.json` (`<private>/scratch/screens/r25/docs/rc5_refusal.t
    ```
    - `RC` gets `pokehns.gba/.elf/.map`, `pokehns-clip.gba/.elf/.map`, the build logs, and
      `gbafix.log`, which must end in `gbafix: header already valid`.
+   - It also gets `sprite_none_slot.txt`: `tools/hebrew/sprite_none_slot.py` reads the ELF's
+     symbols and stops the build if any variable overlaps `gSprites[SPRITE_NONE]`, the slot that
+     animation tasks still write for a battler with no sprite (section 8.1). In 1.0 it is free,
+     8,480 bytes above the last EWRAM variable.
    - It also gets `build_info.json` with the commit and the size, SHA-1 and CRC32 of both ROMs.
 
 3. **`make check` on the same commit:**

@@ -5,8 +5,10 @@
 #   build_release.sh --check COMMIT OUTDIR   check the inputs only; change nothing
 #   build_release.sh --help
 #
-# OUTDIR gets pokehns.gba/.elf/.map, pokehns-clip.gba/.elf/.map, build.log, build_clip.log, gbafix.log
-# and build_info.json (the commit, and size, SHA-1 and CRC32 of both ROMs).
+# OUTDIR gets pokehns.gba/.elf/.map, pokehns-clip.gba/.elf/.map, build.log, build_clip.log, gbafix.log,
+# sprite_none_slot.txt (tools/hebrew/sprite_none_slot.py: no variable where gSprites[SPRITE_NONE]
+# lands; the build stops if there is one) and build_info.json (the commit, and size, SHA-1 and
+# CRC32 of both ROMs).
 #
 # Environment (an empty variable counts as unset):
 #   HNS_RELEASE_WORKTREE  the worktree the release is built in. A worktree already there is
@@ -76,6 +78,8 @@ test -z "$(git status --porcelain)" || { echo "worktree not clean"; exit 1; }
 make clean >/dev/null 2>&1 || true
 make hns -j"$JOBS" > "$OUT/build.log" 2>&1
 cp pokehns.gba "$OUT/pokehns.gba"; cp pokehns.elf "$OUT/pokehns.elf"; cp pokehns.map "$OUT/pokehns.map"
+python3 "$HERE/../sprite_none_slot.py" pokehns.elf --nm "$DEVKITARM/bin/arm-none-eabi-nm" --sprite-h include/sprite.h > "$OUT/sprite_none_slot.txt" 2>&1 \
+  || { cat "$OUT/sprite_none_slot.txt"; echo "the gSprites[SPRITE_NONE] check failed (the line above says why; see tools/hebrew/sprite_none_slot.py)"; exit 1; }
 # The build runs gbafix; running it again on a copy must not change a byte.
 cp pokehns.gba "$OUT/gbafix_check.gba"; tools/gbafix/gbafix "$OUT/gbafix_check.gba" > "$OUT/gbafix.log" 2>&1
 cmp -s pokehns.gba "$OUT/gbafix_check.gba" && echo "gbafix: header already valid" >> "$OUT/gbafix.log" || echo "gbafix: HEADER CHANGED" >> "$OUT/gbafix.log"
