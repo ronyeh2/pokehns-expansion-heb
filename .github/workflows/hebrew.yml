@@ -29,6 +29,9 @@ jobs:
       - name: ROM (make hns)
         run: make hns -j$(nproc) -O
 
+      - name: No variable where gSprites[SPRITE_NONE] lands
+        run: python3 tools/hebrew/sprite_none_slot.py pokehns.elf
+
       - name: Clip-report ROM (glyphs drawn outside their window are logged)
         run: make hns RTL_CLIP_REPORT=1 -j$(nproc) -O
 

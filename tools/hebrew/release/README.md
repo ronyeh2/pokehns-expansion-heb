@@ -7,7 +7,7 @@ to the private builds repository (`ronyeh2/pokehns-hebrew-builds`).
 
 | File | What it does |
 | --- | --- |
-| `build_release.sh` | Builds `make hns` and `make hns RTL_CLIP_REPORT=1` in a clean worktree of the commit. Copies the ROMs, ELFs and map into the candidate folder, checks the header with `gbafix`, and writes `build_info.json` (commit, size, SHA-1, CRC32). |
+| `build_release.sh` | Builds `make hns` and `make hns RTL_CLIP_REPORT=1` in a clean worktree of the commit. Copies the ROMs, ELFs and map into the candidate folder, checks the header with `gbafix`, checks with `tools/hebrew/sprite_none_slot.py` that no variable sits where `gSprites[SPRITE_NONE]` lands (`sprite_none_slot.txt`; the build stops if one does), and writes `build_info.json` (commit, size, SHA-1, CRC32). |
 | `run_release_tests.sh` | Runs the screen tours, clip-report tours, dialogue sweep, self-check, save ladder, map walk, cross-core frames and ROM sweep on the worktree copies of those files. Output goes to `RCDIR/tests`. |
 | `make_testing_md.py` | Writes `TESTING.md` from the candidate folder and `notes.json`. |
 | `notes.json` | The text that belongs to one release: known issues, the visual review, static checks, what was not tested. |
