@@ -4054,7 +4054,7 @@ void AnimTask_ShrinkTargetCopy(u8 taskId)
     CMD_ARGS(unk0, unk1);
 
     u8 spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
-    if (gSprites[spriteId].invisible)
+    if (spriteId == SPRITE_NONE || gSprites[spriteId].invisible)
     {
         DestroyAnimVisualTask(taskId);
     }
@@ -4064,8 +4064,11 @@ void AnimTask_ShrinkTargetCopy(u8 taskId)
         gTasks[taskId].data[14] = gSprites[spriteId].oam.priority;
         gSprites[spriteId].oam.priority = GetBattlerSpriteBGPriority(gBattleAnimTarget);
         spriteId = GetAnimBattlerSpriteId(ANIM_DEF_PARTNER);
-        gTasks[taskId].data[15] = gSprites[spriteId].oam.priority;
-        gSprites[spriteId].oam.priority = GetBattlerSpriteBGPriority(BATTLE_PARTNER(gBattleAnimTarget));
+        if (spriteId != SPRITE_NONE)
+        {
+            gTasks[taskId].data[15] = gSprites[spriteId].oam.priority;
+            gSprites[spriteId].oam.priority = GetBattlerSpriteBGPriority(BATTLE_PARTNER(gBattleAnimTarget));
+        }
         gTasks[taskId].data[0] = cmd->unk0;
         gTasks[taskId].data[1] = cmd->unk1;
         gTasks[taskId].data[11] = 0x100;
@@ -4104,7 +4107,8 @@ static void AnimTask_DuplicateAndShrinkToPos_Step2(u8 taskId)
             gSprites[spriteId].y2 = 0;
             gSprites[spriteId].oam.priority = gTasks[taskId].data[14];
             spriteId = GetAnimBattlerSpriteId(ANIM_DEF_PARTNER);
-            gSprites[spriteId].oam.priority = gTasks[taskId].data[15];
+            if (spriteId != SPRITE_NONE)
+                gSprites[spriteId].oam.priority = gTasks[taskId].data[15];
             gTasks[taskId].data[0]++;
             return;
         }
